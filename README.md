@@ -1,0 +1,117 @@
+# SEC Form 4 Insider Buying & Selling API (EDGAR)
+
+Fast, zero-proxy **SEC EDGAR Form 4 insider trading scraper & API** — extract real-time open-market CEO/CFO buys (`P`) and sales (`S`), exact USD trade values, shares owned after transaction, insider titles, and Rule 10b5-1 trading plan flags directly from official SEC Form 4 XML filings at **`$6 / 1,000` trades** (`$0/mo` minimum).
+
+Try a free live browser lookup (no signup) at **[vimplement-tools.pages.dev/sec-insider-trades/](https://vimplement-tools.pages.dev/sec-insider-trades/)**, then automate ticker watchlists, quant feeds, or Slack/Telegram insider alerts here.
+
+## Why Use This API vs `$49-$299/mo` Insider Data Providers
+
+| Feature | This Actor (`vimplement`) | SEC-API.io | Quiver Quant | OpenInsider |
+| --- | --- | --- | --- | --- |
+| **Pricing** | **`$6 / 1,000` trades** (`$0.006/tx`, `$0/mo`) | `$49 - $299/mo` subscription | `$25 - $100+/mo` subscription | Manual HTML tables (no official JSON API) |
+| **Data Source** | Official SEC EDGAR EFTS + Form 4 XML | SEC EDGAR | SEC EDGAR | SEC EDGAR |
+| **Proxies / API Keys** | **None required** | Paid API key required | Paid API key required | Fragile HTML scraping |
+| **Rule 10b5-1 Plan Flag** | **Yes** (`aff10b5One` + footnotes) | Yes | Partial | No |
+| **Delta Deduplication (`onlyNew`)** | **Built-in** (`seen_form4_tx_keys`) | DIY | DIY | No |
+| **MCP + n8n Native** | **Yes** (1-click MCP URL + JSON API) | Custom HTTP | Custom HTTP | No |
+
+## What This Actor Extracts
+
+- **Official SEC EDGAR EFTS + Form 4 XML:** Queries `efts.sec.gov` and parses raw `<ownershipDocument>` XML directly — zero browsers, zero proxies, zero API keys, and politely paced inside SEC fair-access limits.
+- **Signal Over Noise (`transactionCodes`, `officersOnly`, `minTotalValueUsd`):** Defaults to real open-market buys (`P`) and sales (`S`) worth `$10,000+`, filtering out `$0` RSU grants (`A`) and tax withholdings (`F`) unless explicitly requested.
+- **Ticker & Free-Text Filtering:** Filter by any list of US stock tickers (`["NVDA", "MSFT", "AAPL"]` — verified against XML `<issuerTradingSymbol>`) or search market-wide across all public companies.
+- **Rule 10b5-1 Plan Detection:** Flags pre-scheduled 10b5-1 sales (`is10b51Plan: true`) via both SEC's `<aff10b5One>` checkbox and filing footnotes so quant models can separate discretionary conviction trades from automatic sales.
+- **Delta Monitoring (`onlyNew: true`):** Persists seen transaction keys (`accessionNumber:txIndex`) in an Apify Key-Value Store (`seen_form4_tx_keys`) so scheduled hourly/daily runs only emit and bill brand-new trades.
+
+## Transparent Pay-Per-Event Pricing
+
+- **Actor start:** `$0.001`
+- **Per extracted transaction (`insider-trade-extracted`):** `$0.006` (`$6` per `1,000` transactions — filtered-out non-matching rows and already-seen `onlyNew` trades are free).
+
+## Example Input
+
+```json
+{
+  "tickers": ["NVDA", "MSFT", "AAPL"],
+  "query": "",
+  "transactionCodes": ["P", "S"],
+  "officersOnly": false,
+  "minTotalValueUsd": 10000,
+  "daysBack": 30,
+  "maxTransactions": 25,
+  "onlyNew": false
+}
+```
+
+## Example Output Item
+
+```json
+{
+  "accessionNumber": "0001197649-26-000001",
+  "filingDate": "2026-12-11",
+  "transactionDate": "2026-12-09",
+  "ticker": "NVDA",
+  "issuerName": "NVIDIA CORP",
+  "issuerCik": "0001045810",
+  "insiderName": "Huang Jen Hsun",
+  "insiderCik": "0001197649",
+  "insiderTitle": "President and CEO",
+  "isOfficer": true,
+  "isDirector": true,
+  "isTenPercentOwner": false,
+  "transactionCode": "S",
+  "transactionLabel": "Open-Market Sale",
+  "acquiredDisposed": "D",
+  "shares": 15000,
+  "pricePerShareUsd": 140.5,
+  "totalValueUsd": 2107500,
+  "sharesOwnedAfter": 75000000,
+  "directOrIndirect": "D",
+  "is10b51Plan": true,
+  "secFilingUrl": "https://www.sec.gov/Archives/edgar/data/1197649/000119764926000001/xslF345X06/form4.xml",
+  "xmlUrl": "https://www.sec.gov/Archives/edgar/data/1197649/000119764926000001/form4.xml"
+}
+```
+
+## Quickstart: Python
+
+```python
+from apify_client import ApifyClient
+
+client = ApifyClient("YOUR_APIFY_TOKEN")
+run = client.actor("vimplement/sec-form-4-insider-trading-api").call(
+    run_input={
+        "transactionCodes": ["P"],
+        "officersOnly": True,
+        "minTotalValueUsd": 25000,
+        "daysBack": 14,
+        "maxTransactions": 25,
+    }
+)
+for tx in client.dataset(run["defaultDatasetId"]).iterate_items():
+    print(f"{tx['ticker']} | {tx['insiderName']} ({tx['insiderTitle']}) | {tx['transactionCode']} | ${tx['totalValueUsd']:,.0f}")
+```
+
+## Quickstart: n8n & MCP (Claude Desktop, Cursor, Windsurf)
+
+Connect directly to AI agents via Apify's hosted MCP Server:
+
+```text
+https://mcp.apify.com/?actors=vimplement/sec-form-4-insider-trading-api
+```
+
+**n8n HTTP Request / Apify Node Setup:**
+1. Add the **Apify -> Run Actor and Get Dataset Items** node (or `POST https://api.apify.com/v2/acts/vimplement~sec-form-4-insider-trading-api/run-sync-get-dataset-items?token=YOUR_TOKEN`).
+2. Set `onlyNew: true`, `transactionCodes: ["P"]`, `officersOnly: true`, and `minTotalValueUsd: 50000` on an hourly Schedule Trigger.
+3. Pipe returned JSON rows into Slack, Telegram, Discord, Google Sheets, or your trading webhook — zero duplicate alerts.
+
+Grab ready-to-import **n8n workflows & MCP configs** in [vimplement-mcp-toolkit](https://github.com/bergvictor/vimplement-mcp-toolkit) or try all free live browser checkers at [vimplement-tools.pages.dev](https://vimplement-tools.pages.dev).
+
+---
+
+### More Fast Zero-Proxy Actors by Victor (`vimplement`)
+- **[SEC Form D Startup Funding Leads API](https://apify.com/vimplement/sec-form-d-startup-funding-leads-api)** (`$8/1k`) — Private USD rounds, CEOs & direct phones
+- **[Kalshi & Polymarket Prediction Markets API](https://apify.com/vimplement/kalshi-polymarket-prediction-markets-api)** (`$4/1k`) — Live YES/NO odds, spreads & volume
+- **[USASpending.gov Federal Contract Awards API](https://apify.com/vimplement/usaspending-federal-contract-awards-api)** (`$5/1k`) — Prime winners, USD awards & recompete dates
+- **[SAM.gov US Federal Contracts API](https://apify.com/vimplement/sam-gov-federal-contracts-api)** (`$5/1k`) — Open US RFPs & `.gov`/`.mil` officer emails
+- **[ClinicalTrials.gov Studies & PI Contacts](https://apify.com/vimplement/clinicaltrials-gov-studies-contacts-api)** (`$4/1k`) — Recruiting biotech trials & emails

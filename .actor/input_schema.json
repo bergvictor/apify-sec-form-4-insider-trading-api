@@ -1,0 +1,85 @@
+{
+  "title": "SEC Form 4 Insider Buying & Selling API Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "tickers": {
+      "title": "Stock Tickers Filter (Optional)",
+      "type": "array",
+      "description": "Optional list of stock tickers to track (e.g. 'NVDA', 'MSFT', 'AAPL'). Queried via SEC EDGAR EFTS and verified against XML issuerTradingSymbol. Leave empty for market-wide Form 4 trades.",
+      "editor": "stringList",
+      "prefill": [],
+      "default": []
+    },
+    "query": {
+      "title": "Search Keyword (Optional)",
+      "type": "string",
+      "description": "Optional free-text search across SEC Form 4 filings (company name, insider name, or ticker).",
+      "editor": "textfield",
+      "prefill": "",
+      "default": ""
+    },
+    "transactionCodes": {
+      "title": "Transaction Codes",
+      "type": "array",
+      "description": "SEC Form 4 transaction codes to include: P (Open-Market Buy), S (Open-Market Sale), M (Option Exercise), A (Award/Grant), F (Tax Withholding), G (Gift). Leave empty to return all transaction codes.",
+      "editor": "stringList",
+      "prefill": ["P", "S"],
+      "default": ["P", "S"]
+    },
+    "officersOnly": {
+      "title": "Executive Officers Only (CEO/CFO/COO)",
+      "type": "boolean",
+      "description": "When enabled, return only transactions filed by corporate officers (isOfficer == true) such as CEO, CFO, COO, General Counsel, or EVP.",
+      "prefill": false,
+      "default": false
+    },
+    "minTotalValueUsd": {
+      "title": "Minimum Trade Value (USD)",
+      "type": "number",
+      "description": "Only return transactions whose total USD value (shares * pricePerShareUsd) is at least this amount. Filters out tiny or $0 rows when greater than 0.",
+      "minimum": 0,
+      "prefill": 10000,
+      "default": 0
+    },
+    "daysBack": {
+      "title": "Days Back",
+      "type": "integer",
+      "description": "Lookback window in calendar days from today (1 to 365).",
+      "minimum": 1,
+      "maximum": 365,
+      "prefill": 14,
+      "default": 14
+    },
+    "maxTransactions": {
+      "title": "Max Transactions",
+      "type": "integer",
+      "description": "Maximum number of matching Form 4 insider transactions to return (1 to 5000).",
+      "minimum": 1,
+      "maximum": 5000,
+      "prefill": 25,
+      "default": 25
+    },
+    "onlyNew": {
+      "title": "Only Return New Trades (Delta Monitor)",
+      "type": "boolean",
+      "description": "Persist seen transaction keys (accessionNumber:txIndex) in an Apify Key-Value Store (seen_form4_tx_keys) so scheduled monitors only emit and bill fresh trades.",
+      "default": false
+    },
+    "stateStoreName": {
+      "title": "State Key-Value Store Name",
+      "type": "string",
+      "description": "Named Apify Key-Value Store used to persist seen_form4_tx_keys when onlyNew is enabled.",
+      "editor": "textfield",
+      "default": "sec-form-4-seen"
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrency",
+      "type": "integer",
+      "description": "Maximum concurrent SEC EDGAR XML fetches (1 to 4, politely paced at 0.15s to stay well under SEC's 10 req/s fair-access limit).",
+      "minimum": 1,
+      "maximum": 4,
+      "default": 4
+    }
+  }
+}

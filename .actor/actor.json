@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "sec-form-4-insider-trading-api",
+  "title": "SEC Form 4 Insider Buying & Selling API (EDGAR)",
+  "description": "Fast zero-proxy SEC EDGAR Form 4 insider trading API: open-market CEO/CFO buys & sells, exact USD trade values, shares owned after, Rule 10b5-1 plan flags & onlyNew delta monitoring at $6/1k.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 4096,
+  "defaultMemoryMbytes": 512,
+  "dockerfile": "../Dockerfile",
+  "dockerContextDir": "../",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

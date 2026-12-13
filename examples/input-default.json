@@ -1,0 +1,10 @@
+{
+  "tickers": [],
+  "query": "",
+  "transactionCodes": ["P", "S"],
+  "officersOnly": false,
+  "minTotalValueUsd": 10000,
+  "daysBack": 14,
+  "maxTransactions": 25,
+  "onlyNew": false
+}

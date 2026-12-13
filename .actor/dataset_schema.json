@@ -1,0 +1,46 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "SEC Form 4 Insider Transactions",
+      "transformation": {
+        "fields": [
+          "ticker",
+          "issuerName",
+          "transactionDate",
+          "filingDate",
+          "insiderName",
+          "insiderTitle",
+          "transactionCode",
+          "transactionLabel",
+          "shares",
+          "pricePerShareUsd",
+          "totalValueUsd",
+          "sharesOwnedAfter",
+          "is10b51Plan",
+          "secFilingUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "ticker": { "label": "Ticker", "format": "text" },
+          "issuerName": { "label": "Company", "format": "text" },
+          "transactionDate": { "label": "Trade Date", "format": "text" },
+          "filingDate": { "label": "Filed", "format": "text" },
+          "insiderName": { "label": "Insider", "format": "text" },
+          "insiderTitle": { "label": "Title", "format": "text" },
+          "transactionCode": { "label": "Code", "format": "text" },
+          "transactionLabel": { "label": "Transaction", "format": "text" },
+          "shares": { "label": "Shares", "format": "number" },
+          "pricePerShareUsd": { "label": "Price ($)", "format": "number" },
+          "totalValueUsd": { "label": "Value ($)", "format": "number" },
+          "sharesOwnedAfter": { "label": "Shares After", "format": "number" },
+          "is10b51Plan": { "label": "10b5-1", "format": "boolean" },
+          "secFilingUrl": { "label": "SEC Form 4", "format": "link" }
+        }
+      }
+    }
+  }
+}
