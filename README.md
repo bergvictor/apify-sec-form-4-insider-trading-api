@@ -105,13 +105,23 @@ https://mcp.apify.com/?actors=vimplement/sec-form-4-insider-trading-api
 2. Set `onlyNew: true`, `transactionCodes: ["P"]`, `officersOnly: true`, and `minTotalValueUsd: 50000` on an hourly Schedule Trigger.
 3. Pipe returned JSON rows into Slack, Telegram, Discord, Google Sheets, or your trading webhook — zero duplicate alerts.
 
-Grab ready-to-import **n8n workflows & MCP configs** in [vimplement-mcp-toolkit](https://github.com/bergvictor/vimplement-mcp-toolkit) or try all free live browser checkers at [vimplement-tools.pages.dev](https://vimplement-tools.pages.dev).
+## Official Global MCP Registry & Interactive Setup Hubs
+
+Connect this Actor alongside all **20 Zero-Proxy Apify APIs** in seconds:
+
+- **Official Global MCP Registry:** [`io.github.bergvictor/vimplement-mcp-toolkit`](https://registry.modelcontextprotocol.io/v0/servers?search=vimplement) — live listing in the official Model Context Protocol Registry.
+- **Interactive MCP Config Generator:** [vimplement-tools.pages.dev/mcp-server/](https://vimplement-tools.pages.dev/mcp-server/) — 1-click copy configs for Claude Desktop, Cursor, VS Code, Windsurf, and n8n.
+- **19 Free Importable n8n Workflows:** [vimplement-tools.pages.dev/n8n-templates/](https://vimplement-tools.pages.dev/n8n-templates/) — 1-click copy or download ready-to-import JSON templates (also on [GitHub](https://github.com/bergvictor/vimplement-mcp-toolkit)).
+- **18 Free Live Browser Tools:** [vimplement-tools.pages.dev](https://vimplement-tools.pages.dev) — instant no-signup lookups & checkers right in your browser.
+- **Done-For-You 48h Pipeline Setup (`$299` flat):** [Book a custom insider-alert / quant / Slack / n8n setup](https://www.vimplement.com/en/book?need=weekly-workflow&service=aiAutomation) — live in 48 hours, fixed price, no retainers.
 
 ---
 
-### More Fast Zero-Proxy Actors by Victor (`vimplement`)
+### More Fast Zero-Proxy APIs by Victor (`vimplement` — 20 Total)
+- **[SEC Form 13F Hedge Fund Holdings API](https://apify.com/vimplement/sec-form-13f-hedge-fund-holdings-api)** (`$6/1k`) — Exact USD positions, PUT/CALL options & portfolio weights
 - **[SEC Form D Startup Funding Leads API](https://apify.com/vimplement/sec-form-d-startup-funding-leads-api)** (`$8/1k`) — Private USD rounds, CEOs & direct phones
 - **[Kalshi & Polymarket Prediction Markets API](https://apify.com/vimplement/kalshi-polymarket-prediction-markets-api)** (`$4/1k`) — Live YES/NO odds, spreads & volume
 - **[USASpending.gov Federal Contract Awards API](https://apify.com/vimplement/usaspending-federal-contract-awards-api)** (`$5/1k`) — Prime winners, USD awards & recompete dates
 - **[SAM.gov US Federal Contracts API](https://apify.com/vimplement/sam-gov-federal-contracts-api)** (`$5/1k`) — Open US RFPs & `.gov`/`.mil` officer emails
 - **[ClinicalTrials.gov Studies & PI Contacts](https://apify.com/vimplement/clinicaltrials-gov-studies-contacts-api)** (`$4/1k`) — Recruiting biotech trials & emails
+- **[Browse all 20 Zero-Proxy Apify APIs](https://apify.com/vimplement)** — SEC EDGAR, prediction markets, GovCon, Federal Register, FDA, jobs & docs
