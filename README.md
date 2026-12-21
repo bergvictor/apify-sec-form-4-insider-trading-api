@@ -1,5 +1,8 @@
 # SEC Form 4 Insider Buying & Selling API (EDGAR)
 
+[![Watch 45s Live Demo on YouTube](https://img.youtube.com/vi/-VuIkmG3tyg/maxresdefault.jpg)](https://youtu.be/-VuIkmG3tyg)
+> **Watch the live walkthrough:** [SEC EDGAR Form 4 Insider Buying & Selling API ($6/1k | n8n + MCP Demo)](https://youtu.be/-VuIkmG3tyg)
+
 Fast, zero-proxy **SEC EDGAR Form 4 insider trading scraper & API** — extract real-time open-market CEO/CFO buys (`P`) and sales (`S`), exact USD trade values, shares owned after transaction, insider titles, and Rule 10b5-1 trading plan flags directly from official SEC Form 4 XML filings at **`$6 / 1,000` trades** (`$0.006/trade`, `$0/mo` minimum).
 
 > **Try free & compare before you automate:**
