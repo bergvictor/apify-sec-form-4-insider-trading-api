@@ -7,8 +7,8 @@ Fast, zero-proxy **SEC EDGAR Form 4 insider trading scraper & API** — extract 
 
 > **Try free & compare before you automate:**
 > - **Free Live Browser Checker (zero signup):** [Free SEC Form 4 Insider Trading Lookup](https://vimplement-tools.pages.dev/sec-insider-trades/)
-> - **BOFU Comparison & Guide:** [SEC EDGAR API Alternative (vs SEC-API.io & Quiver Quant)](https://vimplement-tools.pages.dev/sec-edgar-api-alternative/) · [SEC Form 4 & 13F Insider Whale Tracker Guide](https://vimplement-tools.pages.dev/guides/sec-form-4-13f-insider-whale-tracker/)
-> - **Ecosystem & Setup:** [22 Free Tools](https://vimplement-tools.pages.dev) · [22 MIT n8n Workflows](https://vimplement-tools.pages.dev/n8n-templates/) · [22 Live APIs](https://apify.com/vimplement) · [Done-For-You 48h Pipeline Setup (`$299` flat)](https://vimplement-tools.pages.dev/dfy-setup/?preset=sec)
+> - **BOFU Comparison, Guide & MIT MCP:** [SEC EDGAR API Alternative (vs SEC-API.io & Quiver Quant)](https://vimplement-tools.pages.dev/sec-edgar-api-alternative/) · [SEC Form 4 & 13F Insider Whale Tracker Guide](https://vimplement-tools.pages.dev/guides/sec-form-4-13f-insider-whale-tracker/) · [Standalone MIT SEC EDGAR MCP Server](https://github.com/bergvictor/sec-edgar-mcp-server)
+> - **Ecosystem & Setup:** [22 Free Tools](https://vimplement-tools.pages.dev) · [22 MIT n8n Workflows](https://vimplement-tools.pages.dev/n8n-templates/) · [22 Live APIs](https://apify.com/vimplement) · [Async Done-For-You 48h Setup (`$299` flat)](https://vimplement-tools.pages.dev/dfy-setup/?preset=sec)
 
 ## Why Use This API vs `$49–$299/mo` SEC-API.io, Quiver Quant & OpenInsider
 
@@ -40,7 +40,8 @@ Add this to Claude Desktop, Claude Code, Cursor, VS Code, or Windsurf (or genera
 ```
 
 - **n8n Synchronous Endpoint:** `POST https://api.apify.com/v2/acts/vimplement~sec-form-4-insider-trading-api/run-sync-get-dataset-items`
-- **Done-For-You 48h SEC Alert Pipeline (`$299` flat):** [Get hourly C-Suite insider buy alerts wired into Slack, Telegram, Sheets, or n8n](https://vimplement-tools.pages.dev/dfy-setup/?preset=sec) — `$0` retainer.
+- **Standalone MIT Local MCP Server:** [github.com/bergvictor/sec-edgar-mcp-server](https://github.com/bergvictor/sec-edgar-mcp-server) — zero-key open-source `stdio` MCP server (`io.github.bergvictor/sec-edgar-mcp-server`) covering SEC Form 4 insider trades, 13F holdings, 8-K & Form D.
+- **Optional Done-For-You 48h Async SEC Alert Pipeline (`$299` flat):** [Request an async hourly C-Suite insider buy alert pipeline wired into Slack, Telegram, Sheets, or n8n](https://vimplement-tools.pages.dev/dfy-setup/?preset=sec) — `$0` retainer, no calls required.
 
 ## What This Actor Extracts
 
@@ -132,8 +133,10 @@ Connect this Actor alongside all **22 Live APIs** in seconds:
 - **Official Global MCP Registry (`v1.22.0`):** [`io.github.bergvictor/vimplement-mcp-toolkit`](https://registry.modelcontextprotocol.io/v0/servers?search=vimplement) — live listing in the official Model Context Protocol Registry.
 - **Interactive MCP Config Generator:** [vimplement-tools.pages.dev/mcp-server/](https://vimplement-tools.pages.dev/mcp-server/) — 1-click copy configs for Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, and n8n.
 - **22 Free MIT n8n Workflows:** [vimplement-tools.pages.dev/n8n-templates/](https://vimplement-tools.pages.dev/n8n-templates/) — 1-click copy or download ready-to-import JSON templates (also on [GitHub](https://github.com/bergvictor/vimplement-mcp-toolkit)).
+- **Standalone MIT SEC EDGAR MCP Server:** [github.com/bergvictor/sec-edgar-mcp-server](https://github.com/bergvictor/sec-edgar-mcp-server) — open-source zero-key `stdio` MCP server in the Official Global MCP Registry (`io.github.bergvictor/sec-edgar-mcp-server`).
+- **Technical Guide:** [SEC Form 4 & 13F Insider Whale Tracker Guide](https://vimplement-tools.pages.dev/guides/sec-form-4-13f-insider-whale-tracker/) — filter discretionary CEO/CFO open-market buys, exclude 10b5-1 noise, and cross-check 13F institutional whales.
 - **22 Free Live Browser Tools:** [vimplement-tools.pages.dev](https://vimplement-tools.pages.dev) — instant no-signup lookups including our [SEC Form 4 Insider Trading Lookup](https://vimplement-tools.pages.dev/sec-insider-trades/).
-- **Done-For-You 48h Pipeline Setup (`$299` flat):** [Book a custom insider-alert / quant / Slack / n8n setup](https://vimplement-tools.pages.dev/dfy-setup/?preset=sec) — live in 48 hours, fixed price, no retainers.
+- **Optional Done-For-You 48h Async Pipeline Setup (`$299` flat):** [Request an async insider-alert / quant / Slack / n8n setup](https://vimplement-tools.pages.dev/dfy-setup/?preset=sec) — delivered async in 48 hours, fixed price, no calls or retainers.
 
 ---
 
