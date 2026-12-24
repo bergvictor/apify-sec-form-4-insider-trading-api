@@ -7,8 +7,9 @@ Fast, zero-proxy **SEC EDGAR Form 4 insider trading scraper & API** — extract 
 
 > **Try free & compare before you automate:**
 > - **Free Live Browser Checker (zero signup):** [Free SEC Form 4 Insider Trading Lookup](https://vimplement-tools.pages.dev/sec-insider-trades/)
+> - **Zero-Auth Remote MCP & x402 USDC:** [15-Tool Remote MCP (`0` API keys)](https://vimplement-tools.pages.dev/mcp-server/) · [x402 Base Mainnet USDC API (`$0.01/call`)](https://vimplement-tools.pages.dev/x402/) · [OpenAPI Spec](https://vimplement-tools.pages.dev/api/x402/openapi.json)
 > - **BOFU Comparison, Guide & MIT MCP:** [SEC EDGAR API Alternative (vs SEC-API.io & Quiver Quant)](https://vimplement-tools.pages.dev/sec-edgar-api-alternative/) · [SEC Form 4 & 13F Insider Whale Tracker Guide](https://vimplement-tools.pages.dev/guides/sec-form-4-13f-insider-whale-tracker/) · [Standalone MIT SEC EDGAR MCP Server](https://github.com/bergvictor/sec-edgar-mcp-server)
-> - **Ecosystem & Setup:** [22 Free Tools](https://vimplement-tools.pages.dev) · [22 MIT n8n Workflows](https://vimplement-tools.pages.dev/n8n-templates/) · [22 Live APIs](https://apify.com/vimplement) · [Async Done-For-You 48h Setup (`$299` flat)](https://vimplement-tools.pages.dev/dfy-setup/?preset=sec)
+> - **Ecosystem & Done-For-You Builds:** [22 Free Tools](https://vimplement-tools.pages.dev) · [22 MIT n8n Workflows](https://vimplement-tools.pages.dev/n8n-templates/) · [22 Live APIs](https://apify.com/vimplement) · [Done-For-You 48h Automation Packages (`$499–$1,499`)](https://vimplement-tools.pages.dev/automation-packages/)
 
 ## Why Use This API vs `$49–$299/mo` SEC-API.io, Quiver Quant & OpenInsider
 
@@ -40,8 +41,16 @@ Add this to Claude Desktop, Claude Code, Cursor, VS Code, or Windsurf (or genera
 ```
 
 - **n8n Synchronous Endpoint:** `POST https://api.apify.com/v2/acts/vimplement~sec-form-4-insider-trading-api/run-sync-get-dataset-items`
+- **Zero-Auth Remote MCP (`0` API keys):** Prefer instant access without an Apify token? Connect directly to [`https://vimplement-tools.pages.dev/api/mcp`](https://vimplement-tools.pages.dev/api/mcp) (`sec_form4_insiders` + 14 other live tools).
 - **Standalone MIT Local MCP Server:** [github.com/bergvictor/sec-edgar-mcp-server](https://github.com/bergvictor/sec-edgar-mcp-server) — zero-key open-source `stdio` MCP server (`io.github.bergvictor/sec-edgar-mcp-server`) covering SEC Form 4 insider trades, 13F holdings, 8-K & Form D.
-- **Optional Done-For-You 48h Async SEC Alert Pipeline (`$299` flat):** [Request an async hourly C-Suite insider buy alert pipeline wired into Slack, Telegram, Sheets, or n8n](https://vimplement-tools.pages.dev/dfy-setup/?preset=sec) — `$0` retainer, no calls required.
+
+## Zero-Friction Access: Remote MCP, x402 USDC & Done-For-You Automation
+
+Pick the integration layer that fits your workflow — from zero-auth agent previews to production pipelines:
+
+- **Glama-Healthy Zero-Auth Remote MCP (`15` live tools, `0` API keys):** Connect Claude Desktop, Claude Code, Cursor, VS Code, or Windsurf straight to **[`https://vimplement-tools.pages.dev/api/mcp`](https://vimplement-tools.pages.dev/api/mcp)** (Streamable HTTP) to call **`sec_form4_insiders`** alongside 14 live SEC EDGAR, prediction-market, regulatory, and e-commerce tools with zero signup. Generate ready-to-paste client configs at **[vimplement-tools.pages.dev/mcp-server/](https://vimplement-tools.pages.dev/mcp-server/)**.
+- **`x402` Base Mainnet USDC Pay-Per-Call (`$0.005–$0.01`, zero signup):** Autonomous AI agents and quant scripts can call **[`/api/x402/sec-insider`](https://vimplement-tools.pages.dev/api/x402/sec-insider)** directly for **`$0.01` USDC/call** (up to 75 live parsed Form 4 insider transactions per call — zero accounts or API keys). Browse all 15 x402 routes at **[vimplement-tools.pages.dev/x402/](https://vimplement-tools.pages.dev/x402/)** or load the machine-readable **[x402 OpenAPI spec](https://vimplement-tools.pages.dev/api/x402/openapi.json)**.
+- **Done-For-You 48-Hour n8n / Slack / CRM Automation Packages (`$499–$1,499`):** Want a production hourly C-Suite insider-buy alert pipeline wired into n8n, Slack, Telegram, Sheets, or your CRM with `onlyNew` deduplication and error alerting shipped in 48 hours? View fixed-price builds at **[vimplement-tools.pages.dev/automation-packages/](https://vimplement-tools.pages.dev/automation-packages/)** (`$0` retainer, full workflow ownership).
 
 ## What This Actor Extracts
 
@@ -145,15 +154,16 @@ Connect this Actor alongside all **22 Live APIs** in seconds:
 - **Standalone MIT SEC EDGAR MCP Server:** [github.com/bergvictor/sec-edgar-mcp-server](https://github.com/bergvictor/sec-edgar-mcp-server) — open-source zero-key `stdio` MCP server in the Official Global MCP Registry (`io.github.bergvictor/sec-edgar-mcp-server`).
 - **Technical Guide:** [SEC Form 4 & 13F Insider Whale Tracker Guide](https://vimplement-tools.pages.dev/guides/sec-form-4-13f-insider-whale-tracker/) — filter discretionary CEO/CFO open-market buys, exclude 10b5-1 noise, and cross-check 13F institutional whales.
 - **22 Free Live Browser Tools:** [vimplement-tools.pages.dev](https://vimplement-tools.pages.dev) — instant no-signup lookups including our [SEC Form 4 Insider Trading Lookup](https://vimplement-tools.pages.dev/sec-insider-trades/).
-- **Optional Done-For-You 48h Async Pipeline Setup (`$299` flat):** [Request an async insider-alert / quant / Slack / n8n setup](https://vimplement-tools.pages.dev/dfy-setup/?preset=sec) — delivered async in 48 hours, fixed price, no calls or retainers.
+- **Done-For-You 48h Automation Packages (`$499–$1,499`):** [Fixed-price n8n, Slack & CRM automation builds](https://vimplement-tools.pages.dev/automation-packages/) — delivered async in 48 hours to 4 days with `onlyNew` dedup, error alerts, and full ownership (`$0` retainer).
 
 ---
 
 ### More Fast Zero-Proxy APIs by Victor (`vimplement` — 22 Total)
+- **[SEC Form 8-K Material Events & Cyber Breaches API](https://apify.com/vimplement/sec-form-8k-material-events-api)** (`$3/1k`) — Real-time Item 1.05 cyber breaches, CEO departures & M&A deals
 - **[SEC Form 13F Hedge Fund Holdings API](https://apify.com/vimplement/sec-form-13f-hedge-fund-holdings-api)** (`$3/1k`) — Exact USD positions, PUT/CALL options & portfolio weights
 - **[SEC Form D Startup Funding Leads API](https://apify.com/vimplement/sec-form-d-startup-funding-leads-api)** (`$4/1k`) — Private USD rounds, CEOs & direct phones
 - **[Kalshi & Polymarket Prediction Markets API](https://apify.com/vimplement/kalshi-polymarket-prediction-markets-api)** (`$2.50/1k`) — Live YES/NO odds, spreads & volume
 - **[USASpending.gov Federal Contract Awards API](https://apify.com/vimplement/usaspending-federal-contract-awards-api)** (`$3/1k`) — Prime winners, USD awards & recompete dates
 - **[SAM.gov US Federal Contracts API](https://apify.com/vimplement/sam-gov-federal-contracts-api)** (`$3/1k`) — Open US RFPs & `.gov`/`.mil` officer emails
 - **[ClinicalTrials.gov Studies & PI Contacts](https://apify.com/vimplement/clinicaltrials-gov-studies-contacts-api)** (`$2.50/1k`) — Recruiting biotech trials & emails
-- **[Browse all 22 Zero-Proxy Apify APIs](https://apify.com/vimplement)** — SEC EDGAR, prediction markets, GovCon, Federal Register, FDA, jobs & docs
+- **[Browse all 22 Zero-Proxy Apify APIs](https://apify.com/vimplement)** — SEC EDGAR, prediction markets, GovCon, Federal Register, FDA, jobs & docs (`$1–$4/1k`)
